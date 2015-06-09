@@ -15,7 +15,7 @@ Référence
 Utilisation
 -----------
 
-* Démarrage
-* Configuration
-* Chargement d'images
+* [[Démarrage]]
+* [[Configuration]]
+* [[Chargement d'images]]
 
