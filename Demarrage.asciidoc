@@ -181,6 +181,49 @@ contient, dans deux onglets, le texte du modèle et le texte de la future page d
 
 image::comeon_with_pictures.png[title="Fenêtre principale après l'ouverture de quelques images."]
 
-Vous pouvez apporter des ajustements aux modèles et aux pages de description avant de verser vos images.
+Vous pouvez apporter des ajustements aux modèles et aux pages de description avant de verser vos images. Lorsque vous faites un chamengent dans l'onglet menu:Modèle[], celui-ci est
+automatiquement pris en compte quand vous revenez sur l'onglet menu:Contenu de la page[].
+
+CAUTION: Si vous faites un changement dans l'onglet _Contenu de la page_, puis un autre sur l'onglet _Modèle_, le changement de la page sera écrasé par le changement du modèle.
+
+==== Utiliser les métadonnées des images dans les pages de description
+
+Vous pouvez utiliser toutes les métadonnées présentes dans une image pour construire sa page de description. Pour cela, il faut insérer cette information dans le modèle en utilisant la syntaxe
+propre au langage du modèle. Par exemple, avec un modèle _Velocity_, pour insérer la valeur du champ _ObjectName_ du bloc EXIF _Iptc_, vous écririez ``$Iptc.ObjectName`` dans le modèle.
+
+image::comeon_metadata_template.png[title=Insertion d'une métadonnée dans l'onglet _Modèle_.]
+
+image::comeon_metadata_result.png[title=Résultat de l'insertion d'une métadonnée dans l'onglet _Page de description_.]
 
 === Téléverser les images
+
+Cliquez sur le bouton image:icons/upload_large.png[title="Bouton de téléversement des images"] ou sur le menu menu:Fichier[Téléverser les images] pour démarrer le versement de toutes les images
+ouvertes sur le wiki actif. _ComeOn!_ vous demande de confirmer votre action puis affiche la fenêtre de suivi du versement. Cette fenêtre affiche individuellement le pourcentage transféré
+de chaque fichier ainsi que l'avancement global du versement.
+
+image::comeon_uploading.png[title="Fenêtre de suivi du versement."]
+
+_ComeOn!_ transfère deux fichiers à la fois pour optimiser l'utilisation de la bande passante. Les transferts démarrent les uns après les autres, jusqu'à épuisement de la liste. Si le transfert d'un
+fichier échoue, le logiciel signale l'erreur tout en passant au fichier suivant. Le bouton btn:[Arrêter] interrompt le versement en cours.
+
+NOTE: Arrêter le versement ne défait pas les opérations déjà réalisées. Un fichier transféré avec succès avant l'arrêt restera donc publié sur le wiki.
+
+Une fois le versement terminé, cliquez sur btn:[OK] pour fermer la fenêtre de suivi. L'écran principal affiche une bordure colorée autour des images transférées, dans le bandeau inférieur :
+
+|===
+| Couleur | Signification
+
+| Vert
+| Le transfert du fichier s'est déroulé avec succès.
+
+| Rouge
+| Le transfert a échoué et pourra être retenté.
+
+| Blanc
+| Le transfert n'a pas démarré et sera effectué au prochain déclenchement.
+|===
+
+TIP: Tant que tous les fichiers ne sont pas au vert, vous pouvez déclencher un nouveau versement. _ComeOn!_ transfèrera seulement les fichiers restants et ne renverra pas les fichiers déjà
+transférés avec succès.
+
+image::comeon_after_upload_success.png[title="Fenêtre principale après un versement réussi."]
