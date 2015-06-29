@@ -1,0 +1,186 @@
+= Guide de démarrage
+Édouard Hue <edouard.hue@gmail.com>
+
+:imagesdir: images
+:experimental:
+
+== Prérequis
+
+_ComeOn!_ peut être lancé sur un ordinateur de bureau sur lequel est installé http://java.sun.com/javase/downloads[Java] en version 7 ou plus.
+Il utilise https://www.java.com/fr/download/faq/java_webstart.xml[Java Web Start].
+
+_ComeOn!_ supporte uniquement le format https://fr.wikipedia.org/wiki/JPEG[JPEG] pour les images.
+Les métadonnées sont extraites des images par la https://drewnoakes.com/code/exif/[librairie Metadata Extractor de Drew Noakes], dans les limites de ce qu'elle-même supporte.
+
+Les métadonnées externes peuvent être lues depuis un fichier au https://fr.wikipedia.org/wiki/Comma-separated_values[format CSV], avec la possibilité de paramétrer l'encodage ou le séparateur.
+
+== Avant de commencer
+
+_ComeOn!_ utilise des modèles pour générer les pages de description des images. Avant de commencer, vous aurez besoin de préparer au moins un modèle à utiliser lors de vos versements.
+Vous trouverez https://github.com/edouardhue/comeon-templates[un jeu de de base de modèles sur Github], à télécharger et décompresser sur votre ordinateur (à n'importe quel emplacement).
+
+== Lancement
+
+http://edouardhue.github.io/comeon/jnlp/comeon.jnlp[_ComeOn!_ se lance en suivant ce lien].
+
+CAUTION: Vous aurez peut-être à approuver des avertissements de sécurité relatifs à la signature du code.
+
+image::comeon_first_start.png[title="L'écran principal de _ComeOn!_ lors du premier démarrage."]
+
+À ce stade, vous n'avez d'autre choix que de configurer les options ou de quitter le programme. Les options sont accessibles par le menu menu:Édition[Options] ou en
+cliquant sur le bouton image:icons/preferences_large.png[title="Icône du bouton des options."] de la barre d'outils.
+
+=== Options
+
+L'écran des options permet de paramétrer les modèles pour la génération des pages de description des images (onglet menu:Options[Modèles])
+et les comptes utilisés pour vous connecter aux wikis (onglet menu:Options[Wikis]). Pour utiliser _ComeOn!_, vous devrez configurer au moins un modèle
+et au moins un wiki.
+
+NOTE: Les changements effectué dans la fenêtre des options ne sont pris en compte que lorsque vous cliquez sur le bouton btn:[OK]. La bouton btn:[Annuler] annule toutes vos
+modifications depuis que vous avez affiché la fenêtre.
+
+==== Modèles
+
+Un modèle est un fichier, dans un langage de programmation spécifique, utilisé par _ComeOn!_ pour générer la page de
+description associée à chaque image. À ce jour, _ComeOn!_ supporte un seul langage pour les modèles : http://velocity.apache.org[Velocity].
+
+[source,velocity]
+.Un fragment de modèle Velocity pour la génération d'une page de description avec le modèle Commons {{Information}}.
+----
+== {{int:filedesc}} ==
+
+{{Information
+ | Description = {{mld
+    | fr = $Iptc.CaptionAbstract
+   }}
+ | Source = {{own}}
+ | Date = $date
+ | Author = $user.displayName ([[User:$user.login]])
+ | Permission = {{cc-by-sa-4.0|$user.displayName}}
+}}
+#if ($GPS.GPSVersionID == "2.200")
+#parse ("includes/gps.vm")
+#end
+----
+
+Avant de configurer des modèles dans _ComeOn!_, ceux-ci doivent être placés sur votre ordinateur, à l'emplacement qui vous convient. _ComeOn!_ est livré sans modèles mais vous pouvez
+https://github.com/edouardhue/comeon-templates[en télécharger quelques-uns sur Github] et vous en inspirer pour créer les vôtres.
+
+Pour ajouter un modèle dans _ComeOn!_, cliquez sur le bouton menu:Options[Modèles > Ajouter].
+
+image::comeon_templates_first_start.png[title="Écran de configuration des modèles."]
+
+_ComeOn!_ affiche alors l'écran de déclaration d'un nouveau modèle. Notez que sur cette capture d'écran, le formulaire est déjà rempli avec des valeurs d'exemple.
+
+image::comeon_new_template.png[title="Écran de déclaration d'un nouveau modèle."]
+
+|===
+|Champ |Usage
+
+|Nom
+|Nom du modèle, affiché dans l'interface de _ComeOn!_
+
+|Description
+|Aide-mémoire pour décrire le contenu du modèle.
+
+|Emplacement
+|Sélectionnez l'emplacement du fichier sur votre ordinateur.
+
+|Encodage
+|L'encodage utilisé par _ComeOn!_ pour lire le fichier du modèle.
+
+|Type
+|L'interpréteur à utiliser pour ce modèle. Seul `Velocity` est supporté à ce jour.
+
+|===
+
+IMPORTANT: Si vous déplacez le fichier d'un modèle après l'avoir ajouté dans _ComeOn!_, vous devrez reporter ce changement dans _ComeOn!_.
+
+TIP: Si vous ne savez pas quel encodage choisir, `UTF-8` est un choix courant. Si vous choisissez une valeur erronée, des caractères invalides peuvent apparaître dans les pages de description
+générées.
+
+Les boutons menu:Options[Modèles > Modifier] et menu:Options[Modèles > Enlever] permettent de changer les paramètres d'un modèle ou de le retirer de la liste.
+
+NOTE: Enlever un modèle ne supprime pas le fichier de votre ordinateur.
+
+==== Wikis
+
+Vous pouvez configurer _ComeOn!_ pour verser vos images vers plusieurs wikis. Dans les projets Wikimedia, Commons est le plus courrament utilisé, mais _ComeOn!_ est compatible avec
+la plupart des instances du logiciel Mediawiki. Pour vous simplifier la vie, Commons est pré-déclaré dans _ComeOn!_, vous n'avez plus qu'à saisir vos identifiants.
+
+image::comeon_wikis_first_start.png[title="Écran de configuration des wikis."]
+
+Pour saisir vos identifiants Commons, sélection l'entrée `Commons` dans la liste et cliquez sur menu:Options[Wikis > Modifier]. Au premier lancement, seuls les deux premiers champs sont renseignés,
+à vous de remplir les trois suivants.
+
+image::comeon_modify_wiki.png[title="Écran de modification d'un wiki."]
+
+|===
+|Champ |Usage
+
+|Nom
+|Nom du wiki, affiché dans l'interface de _ComeOn!_
+
+|Description
+|Aide-mémoire pour décrire le wiki.
+
+|Nom affiché
+|Le nom que vous voulez utiliser pour vous identifier, dans les crédits d'images par exemple.
+
+|Identifiant
+|Votre identifiant (ou _nom d'utilisateur_, ou encore _login_) utilisé pour vous connecter.
+
+|Mot de passe
+|Le mot de passe associé à votre identifiant.
+
+|===
+
+CAUTION: Selon le système d'exploitation, votre mot de passe peut être stocké en clair sur le disque dur. Soyez prudent si vous partagez votre ordinateur.
+
+CAUTION: Si le mot de passe saisi est erroné, _ComeOn!_ risque de bloquer votre compte en multipliant les tentatives de connexion. N'oubliez pas de reporter vos changements de mot de passe.
+
+L'ajout d'un wiki est fait de façon très similaire, vous devez saisir en plus un nom et une description. Vous pouvez retirer de la liste les wikis dont vous n'avez plus l'usage.
+
+Une étoile image:icons/active.png[title="Icône du wiki actif."] signale le wiki actif. Un seul wiki peut être actif à la fois, ce sont ses paramètres qui seront utilisés pour
+générer les pages de description au moment du chargement des images et de leur versement. Ne vous trompez pas de wiki !
+
+TIP: Le wiki actif est sauvegardé à la fermeture du logiciel et restauré au lancement suivant.
+
+[.lead]
+Un fois déclarés vos modèles et vos identifiants, vous pouvez sauvegarder les options en cliquant sur le bouton btn:[OK] et passer à l'étape suivante : le chargement d'images.
+
+== Charger des images
+
+Si modèles et wikis sont correctement déclarés, un nouveau bouton est actif dans la barre d'outils de l'écran principal. Le bouton
+image:icons/addpictures_large.png[title="Icône du bouton d'ajout d'images."] permet de charger des images. Cette fonction est également accessible par le menu menu:Fichier[Ouvrir des images],
+ou en réalisant un _glisser-déposer_ des images directement dans la fenêtre principale.
+
+image::comeon_ready.png[title="Fenêtre principale de _ComeOn!_ prête pour charger des images."]
+
+_ComeOn!_ affiche l'écran de sélection des images à charger ci-dessous.
+
+image::comeon_open_pictures.png[title="Écran de sélection des images à charger."]
+
+Si vous avez glissé-déposé des fichiers, ils sont déjà présents dans la liste. Sinon, cliquez sur le bouton btn:[Choisir...] pour ouvrir une fenêtre de choix de fichiers et sélectionnez
+les images à charger. Choisissez ensuite un modèle dans la liste déroulante et cliquez sur btn:[OK] pour ouvrir les fichiers sélectionnés.
+
+image::comeon_open_pictures_selected.png[title="Écran de sélection avec une liste d'images à charger."]
+
+TIP: _ComeOn!_ est régulièrement utilisé avec des lots de quelques dizaines de fichiers. Nous sommes intéressés par des retours d'expérience concernant des lots de
+plusieurs centaines ou plusieurs milliers de fichiers.
+
+=== Utiliser des métadonnées externes
+
+NOTE: Cette section n'a pas encore été écrite.
+
+=== Préparer les pages de description
+
+Après l'ouverture des images, la fenêtre principale est découpée en trois zones. En bas, un bandeau affiche les miniatures des images, comme un rouleau de pellicule. En cliquant sur une
+vignette, on sélectionne cette image. Le panneau de gauche affiche une vignette plus grande de l'image sélectionnée et la liste des métadonnées contenues dans le fichier. Enfin, le panneau principal
+contient, dans deux onglets, le texte du modèle et le texte de la future page de description de l'image sélectionnée.
+
+image::comeon_with_pictures.png[title="Fenêtre principale après l'ouverture de quelques images."]
+
+Vous pouvez apporter des ajustements aux modèles et aux pages de description avant de verser vos images.
+
+=== Téléverser les images

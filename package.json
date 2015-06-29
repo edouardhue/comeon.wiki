@@ -1,0 +1,9 @@
+{
+  "name": "comeon-wiki",
+  "version": "2.0.0",
+  "devDependencies": {
+    "grunt": "~0.4.5",
+    "grunt-serve": "~0.1.6",
+    "grunt-asciidoctor": "~0.2.0"
+  }
+}
