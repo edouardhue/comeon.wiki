@@ -1,1 +1,2 @@
-Welcome to the comeon wiki!
+Welcome to the ComeOn! wiki!
+
