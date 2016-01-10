@@ -12,7 +12,7 @@ Il utilise https://www.java.com/fr/download/faq/java_webstart.xml[Java Web Start
 _ComeOn!_ supporte uniquement le format https://fr.wikipedia.org/wiki/JPEG[JPEG] pour les images.
 Les métadonnées sont extraites des images par la https://drewnoakes.com/code/exif/[librairie Metadata Extractor de Drew Noakes], dans les limites de ce qu'elle-même supporte.
 
-Les métadonnées externes peuvent être lues depuis un fichier au https://fr.wikipedia.org/wiki/Comma-separated_values[format CSV], avec la possibilité de paramétrer l'encodage ou le séparateur.
+Les métadonnées externes peuvent être lues depuis un fichier au https://fr.wikipedia.org/wiki/Comma-separated_values[format CSV], avec la possibilité de paramétrer l’encodage ou le séparateur.
 
 == Avant de commencer
 
@@ -25,14 +25,14 @@ http://edouardhue.github.io/comeon/jnlp/comeon.jnlp[_ComeOn!_ se lance en suivan
 
 CAUTION: Vous aurez peut-être à approuver des avertissements de sécurité relatifs à la signature du code.
 
-image::comeon_first_start.png[title="L'écran principal de _ComeOn!_ lors du premier démarrage."]
+image::comeon_first_start.png[title="l’écran principal de _ComeOn!_ lors du premier démarrage."]
 
 À ce stade, vous n'avez d'autre choix que de configurer les options ou de quitter le programme. Les options sont accessibles par le menu menu:Édition[Options] ou en
 cliquant sur le bouton image:icons/preferences_large.png[title="Icône du bouton des options."] de la barre d'outils.
 
 === Options
 
-L'écran des options permet de paramétrer les modèles pour la génération des pages de description des images (onglet menu:Options[Modèles])
+l’écran des options permet de paramétrer les modèles pour la génération des pages de description des images (onglet menu:Options[Modèles])
 et les comptes utilisés pour vous connecter aux wikis (onglet menu:Options[Wikis]). Pour utiliser _ComeOn!_, vous devrez configurer au moins un modèle
 et au moins un wiki.
 
@@ -63,38 +63,39 @@ description associée à chaque image. À ce jour, _ComeOn!_ supporte un seul la
 #end
 ----
 
-Avant de configurer des modèles dans _ComeOn!_, ceux-ci doivent être placés sur votre ordinateur, à l'emplacement qui vous convient. _ComeOn!_ est livré sans modèles mais vous pouvez
+Avant de configurer des modèles dans _ComeOn!_, ceux-ci doivent être placés sur votre ordinateur, à l’emplacement qui vous convient. _ComeOn!_ est livré sans modèles mais vous pouvez
 https://github.com/edouardhue/comeon-templates[en télécharger quelques-uns sur Github] et vous en inspirer pour créer les vôtres.
 
 Pour ajouter un modèle dans _ComeOn!_, cliquez sur le bouton menu:Options[Modèles > Ajouter].
 
 image::comeon_templates_first_start.png[title="Écran de configuration des modèles."]
 
-_ComeOn!_ affiche alors l'écran de déclaration d'un nouveau modèle. Notez que sur cette capture d'écran, le formulaire est déjà rempli avec des valeurs d'exemple.
+_ComeOn!_ affiche alors l’écran de déclaration d'un nouveau modèle. Notez que sur cette capture d'écran, le formulaire est déjà rempli avec des valeurs d'exemple.
 
 image::comeon_new_template.png[title="Écran de déclaration d'un nouveau modèle."]
 
+.Paramètres relatifs à un modèle.
 |===
 |Champ |Usage
 
 |Nom
-|Nom du modèle, affiché dans l'interface de _ComeOn!_
+|Nom du modèle, affiché dans l’interface de _ComeOn!_
 
 |Description
 |Aide-mémoire pour décrire le contenu du modèle.
 
 |Emplacement
-|Sélectionnez l'emplacement du fichier sur votre ordinateur.
+|Sélectionnez l’emplacement du fichier sur votre ordinateur.
 
 |Encodage
-|L'encodage utilisé par _ComeOn!_ pour lire le fichier du modèle.
+|l’encodage utilisé par _ComeOn!_ pour lire le fichier du modèle.
 
 |Type
-|L'interpréteur à utiliser pour ce modèle. Seul `Velocity` est supporté à ce jour.
+|l’interpréteur à utiliser pour ce modèle. Seul `Velocity` est supporté à ce jour.
 
 |===
 
-IMPORTANT: Si vous déplacez le fichier d'un modèle après l'avoir ajouté dans _ComeOn!_, vous devrez reporter ce changement dans _ComeOn!_.
+IMPORTANT: Si vous déplacez le fichier d'un modèle après l’avoir ajouté dans _ComeOn!_, vous devrez reporter ce changement dans _ComeOn!_.
 
 TIP: Si vous ne savez pas quel encodage choisir, `UTF-8` est un choix courant. Si vous choisissez une valeur erronée, des caractères invalides peuvent apparaître dans les pages de description
 générées.
@@ -110,16 +111,17 @@ la plupart des instances du logiciel Mediawiki. Pour vous simplifier la vie, Com
 
 image::comeon_wikis_first_start.png[title="Écran de configuration des wikis."]
 
-Pour saisir vos identifiants Commons, sélection l'entrée `Commons` dans la liste et cliquez sur menu:Options[Wikis > Modifier]. Au premier lancement, seuls les deux premiers champs sont renseignés,
+Pour saisir vos identifiants Commons, sélection l’entrée `Commons` dans la liste et cliquez sur menu:Options[Wikis > Modifier]. Au premier lancement, seuls les deux premiers champs sont renseignés,
 à vous de remplir les trois suivants.
 
 image::comeon_modify_wiki.png[title="Écran de modification d'un wiki."]
 
+.Paramètres relatifs à un wiki.
 |===
 |Champ |Usage
 
 |Nom
-|Nom du wiki, affiché dans l'interface de _ComeOn!_
+|Nom du wiki, affiché dans l’interface de _ComeOn!_
 
 |Description
 |Aide-mémoire pour décrire le wiki.
@@ -139,7 +141,7 @@ CAUTION: Selon le système d'exploitation, votre mot de passe peut être stocké
 
 CAUTION: Si le mot de passe saisi est erroné, _ComeOn!_ risque de bloquer votre compte en multipliant les tentatives de connexion. N'oubliez pas de reporter vos changements de mot de passe.
 
-L'ajout d'un wiki est fait de façon très similaire, vous devez saisir en plus un nom et une description. Vous pouvez retirer de la liste les wikis dont vous n'avez plus l'usage.
+l’ajout d'un wiki est fait de façon très similaire, vous devez saisir en plus un nom et une description. Vous pouvez retirer de la liste les wikis dont vous n'avez plus l’usage.
 
 Une étoile image:icons/active.png[title="Icône du wiki actif."] signale le wiki actif. Un seul wiki peut être actif à la fois, ce sont ses paramètres qui seront utilisés pour
 générer les pages de description au moment du chargement des images et de leur versement. Ne vous trompez pas de wiki !
@@ -147,17 +149,17 @@ générer les pages de description au moment du chargement des images et de leur
 TIP: Le wiki actif est sauvegardé à la fermeture du logiciel et restauré au lancement suivant.
 
 [.lead]
-Un fois déclarés vos modèles et vos identifiants, vous pouvez sauvegarder les options en cliquant sur le bouton btn:[OK] et passer à l'étape suivante : le chargement d'images.
+Un fois déclarés vos modèles et vos identifiants, vous pouvez sauvegarder les options en cliquant sur le bouton btn:[OK] et passer à l’étape suivante : le chargement d'images.
 
 == Charger des images
 
-Si modèles et wikis sont correctement déclarés, un nouveau bouton est actif dans la barre d'outils de l'écran principal. Le bouton
+Si modèles et wikis sont correctement déclarés, un nouveau bouton est actif dans la barre d'outils de l’écran principal. Le bouton
 image:icons/addpictures_large.png[title="Icône du bouton d'ajout d'images."] permet de charger des images. Cette fonction est également accessible par le menu menu:Fichier[Ouvrir des images],
 ou en réalisant un _glisser-déposer_ des images directement dans la fenêtre principale.
 
 image::comeon_ready.png[title="Fenêtre principale de _ComeOn!_ prête pour charger des images."]
 
-_ComeOn!_ affiche l'écran de sélection des images à charger ci-dessous.
+_ComeOn!_ affiche l’écran de sélection des images à charger ci-dessous.
 
 image::comeon_open_pictures.png[title="Écran de sélection des images à charger."]
 
@@ -171,45 +173,146 @@ plusieurs centaines ou plusieurs milliers de fichiers.
 
 === Utiliser des métadonnées externes
 
-NOTE: Cette section n'a pas encore été écrite.
+_ComeOn!_ peut lire des informations depuis un fichier externe au format CSV, les associer automatiquement aux images sélectionnées et les insérer dans la page de description. Ce chapitre traite de la façon dont _ComeOn!_ associe les informations du fichier externe aux images ; voyez le chapitre suivant pour l’insertion des informations dans la page de description.
+
+TIP: Cette fonctionnalité peut servir quand vous disposez d’un catalogue séparé de métadonnées relatives à un lot d’images à charger, comme un versement GLAM. Vous pouvez ainsi insérer directement les informations du catalogue dans la page de description de chaque image.
+
+Cette fonction s’active dans l’écran de sélection des images, en cliquant sur la case btn:[Utiliser des métadonnées externes].
+
+image::comeon_ext_metadata_activate.png[title="Activation de l’utilisation de métadonnées externes."]
+
+Le fichier de métadonnées est ouvert en cliquant sur le bouton btn:[Choisir…]. La fenêtre qui s’ouvre permet d’indiquer le format exact du fichier.
+
+image:comeon_ext_metadata_csv.png[title="Configuration du format du fichier CSV."]
+
+.Champs de configuration du lecteur de fichier CSV.
+|===
+|Champ |Usage
+
+|Séparateur
+|Le caractère qui sépare les champs – généralement une virgule ou un point-virgule.
+
+|Délimiteur
+|Un caractère optionnel qui encadre les chaînes de caractères – généralement un double guillement droit.
+
+|Échappement
+|Le caractère qui précède les autres caractères spéciaux pour indiquer qu'ils ne doivent pas être interprétés – généralement une barre oblique arrière.
+
+|Identifiant
+|Votre identifiant (ou _nom d'utilisateur_, ou encore _login_) utilisé pour vous connecter.
+
+|Lignes à sauter
+|Le nombre de lignes à ignorer au début du fichier, par exemple si elles contiennent du texte libre qui n’est pas au format CSV.
+
+|Délimitation stricte
+|Quand cette case est cochée, _ComeOn!_ ignore tout texte qui n’est pas encadré par le caractère délimiteur.
+
+|Ignorer les blancs en début de ligne
+|_ComeOn!_ ignore les caractères pouvant se trouver au début de chaque champ.
+
+|Encodage
+|Sélectionner l’encodage utilisé au moment de l’enregistrement du fichier.
+
+|===
+
+IMPORTANT: _ComeOn!_ considère toujours que la première ligne de données contient les noms des colonnes.
+
+TIP: Les encodage supportés sont ceux de l’API `java.io` la plateforme Java utilisée sur votre système. À titre indicatif, vous pouvez consulter https://docs.oracle.com/javase/8/docs/technotes/guides/intl/encoding.doc.html[la liste des encodages supportés par Java].
+
+Vous devez ensuite indiquer comment faire correspondre chaque ligne du fichier de métadonnées à une image, en utilisant les champs _Correspondance_. Pour chaque image, _ComeOn!_ extrait l’information de l’image, indiquée par l’expression saisie dans le champ de droite, et cherche une correspondance dans la colonne sélectionnée dans le champ de gauche.
+
+NOTE: L’expression pour sélectionner l’information de l’image peut porter sur n’importe quelle métadonnée extraite des métadonnées EXIF, ou bien être le mot réservé `fileName`. On indique une métadonnée en indiquant le nom du bloc EXIF suivi d'un point puis du nom du champ, en supprimant les éventuels espaces. Par exemple, pour le champ _ObjectName_ du bloc _Iptc_, on écrit `Iptc.ObjectName`.
+
+TIP: Il n’est pas simple de mémoriser les noms des champs et des blocs EXIF. Vous verrez un peu plus loin que _ComeOn!_ peut lister toutes les métadonnées d’une image, ce qui vous permettra de déduire le nom du champ et du bloc qui contient l’information qui vous intéresse.
+
+image::comeon_ext_metadata_match_file_example.png[title="Exemple de correspondance exacte entre le nom du fichier et une colonne nommée « fichier »."]
+
+Par défaut, _ComeOn!_ recherche une correspondance exacte, mais l’information extraite de l’image peut être modifiée en utilisant les champs _Expression régulière_ et _Substitution_. Au moment de l’ouverture des images, _ComeOn!_ réalise les opérations suivantes, dans cet ordre :
+
+. Extraction de la métadonnée indiquée par l’expression de droite saisie dans _Correspondance_.
+. Application de l’expression régulière sur cette valeur.
+. Construction d’une nouvelle valeur en insérant les groupes collectés à l’étape précédente dans la chaîne de caractères saisie dans _Substitution_.
+. Recherche exacte de cette nouvelle valeur dans la colonne sélectionnée dans _Correspondance_.
+
+TIP: Les expression régulières sont https://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html[celles de la plateforme Java] installée sur votre système, dans toute leur puissance et leur complexité.
+
+[TIP]
+====
+
+.Exemples de correspondances.
+|===
+|Chaîne en entrée |Expression |Substitution |Résultat |Explication
+
+|`Mobeye-ÉtéDesVilles-Veyrines-de-Domme-210.jpg`
+|`.*`
+|`${0}`
+|`Mobeye-ÉtéDesVilles-Veyrines-de-Domme-210.jpg`
+|Toute la chaîne en entrée est renvoyée telle quelle.
+
+|`Mobeye-ÉtéDesVilles-Veyrines-de-Domme-210.jpg`
+|`(.*?)\.jpg`
+|`${1}`
+|`Mobeye-ÉtéDesVilles-Veyrines-de-Domme-210`
+|L’expression sélectionne dans un groupe la partie avant l’extension du nom du fichier. La substitution ne conserve que ce groupe.
+
+|`Mobeye-ÉtéDesVilles-Veyrines-de-Domme-210.jpg`
+|`Mobeye-ÉtéDesVilles-(.*?)-(\d+)\.jpg`
+|`${2}_${1}`
+|`210_Veyrines-de-Domme`
+|L’expression ignore les deux premiers composants du nom et sélectionne les deux derniers dans deux groupes. La substitution conserve ces deux groupes en les inversant.
+
+|===
+
+====
 
 === Préparer les pages de description
 
-Après l'ouverture des images, la fenêtre principale est découpée en trois zones. En bas, un bandeau affiche les miniatures des images, comme un rouleau de pellicule. En cliquant sur une
-vignette, on sélectionne cette image. Le panneau de gauche affiche une vignette plus grande de l'image sélectionnée et la liste des métadonnées contenues dans le fichier. Enfin, le panneau principal
-contient, dans deux onglets, le texte du modèle et le texte de la future page de description de l'image sélectionnée.
+Après l’ouverture des images, la fenêtre principale est découpée en trois zones. En bas, un bandeau affiche les miniatures des images, comme un rouleau de pellicule. En cliquant sur une
+vignette, on sélectionne cette image. Le panneau de gauche affiche une vignette plus grande de l’image sélectionnée et la liste des métadonnées contenues dans le fichier. Enfin, le panneau principal
+contient, dans deux onglets, le texte du modèle et le texte de la future page de description de l’image sélectionnée.
 
-image::comeon_with_pictures.png[title="Fenêtre principale après l'ouverture de quelques images."]
+image::comeon_with_pictures.png[title="Fenêtre principale après l’ouverture de quelques images."]
 
-Vous pouvez apporter des ajustements aux modèles et aux pages de description avant de verser vos images. Lorsque vous faites un chamengent dans l'onglet menu:Modèle[], celui-ci est
-automatiquement pris en compte quand vous revenez sur l'onglet menu:Contenu de la page[].
+Vous pouvez apporter des ajustements aux modèles et aux pages de description avant de verser vos images. Lorsque vous faites un chamengent dans l’onglet menu:Modèle[], celui-ci est
+automatiquement pris en compte quand vous revenez sur l’onglet menu:Contenu de la page[].
 
-CAUTION: Si vous faites un changement dans l'onglet _Contenu de la page_, puis un autre sur l'onglet _Modèle_, le changement de la page sera écrasé par le changement du modèle.
+CAUTION: Si vous faites un changement dans l’onglet _Contenu de la page_, puis un autre sur l’onglet _Modèle_, le changement de la page sera écrasé par le changement du modèle.
 
 ==== Utiliser les métadonnées des images dans les pages de description
 
 Vous pouvez utiliser toutes les métadonnées présentes dans une image pour construire sa page de description. Pour cela, il faut insérer cette information dans le modèle en utilisant la syntaxe
 propre au langage du modèle. Par exemple, avec un modèle _Velocity_, pour insérer la valeur du champ _ObjectName_ du bloc EXIF _Iptc_, vous écririez ``$Iptc.ObjectName`` dans le modèle.
 
-image::comeon_metadata_template.png[title=Insertion d'une métadonnée dans l'onglet _Modèle_.]
+image::comeon_metadata_template.png[title=Insertion d'une métadonnée dans l’onglet _Modèle_.]
 
-image::comeon_metadata_result.png[title=Résultat de l'insertion d'une métadonnée dans l'onglet _Page de description_.]
+NOTE: Dans le panneau de gauche, sous l’aperçu de l’image, _ComeOn!_ liste les données lues dans chaque champ de chaque bloc EXIF.
+
+image::comeon_metadata_result.png[title=Résultat de l’insertion d'une métadonnée dans l’onglet _Page de description_.]
+
+==== Cas des métadonnées externes
+
+Si vous avez associé vos images à un fichier de données externes, vous pouvez insérer ces informations de la même manière que les métadonnées EXIF. Les informations externes sont regroupées dans le bloc `$external`, qui apparaît en bas du panneau de gauche. Par exemple, si votre fichier comprend une colonne nommée `ville`, vous pouvez insérer la valeur se trouvant sur la ligne associée à l’image courante avec l’expression `$external.ville`.
+
+image::comeon_ext_metadata_template.png[title="Modèle utilisant des données externes."]
+
+image::comeon_ext_metadata_result.png[title="Prévisualisation de la page de description utilisant des données externes."]
 
 === Téléverser les images
 
 Cliquez sur le bouton image:icons/upload_large.png[title="Bouton de téléversement des images"] ou sur le menu menu:Fichier[Téléverser les images] pour démarrer le versement de toutes les images
 ouvertes sur le wiki actif. _ComeOn!_ vous demande de confirmer votre action puis affiche la fenêtre de suivi du versement. Cette fenêtre affiche individuellement le pourcentage transféré
-de chaque fichier ainsi que l'avancement global du versement.
+de chaque fichier ainsi que l’avancement global du versement.
 
 image::comeon_uploading.png[title="Fenêtre de suivi du versement."]
 
-_ComeOn!_ transfère deux fichiers à la fois pour optimiser l'utilisation de la bande passante. Les transferts démarrent les uns après les autres, jusqu'à épuisement de la liste. Si le transfert d'un
-fichier échoue, le logiciel signale l'erreur tout en passant au fichier suivant. Le bouton btn:[Arrêter] interrompt le versement en cours.
+_ComeOn!_ transfère deux fichiers à la fois pour optimiser l’utilisation de la bande passante. Les transferts démarrent les uns après les autres, jusqu'à épuisement de la liste. Si le transfert d'un
+fichier échoue, le logiciel signale l’erreur tout en passant au fichier suivant. Le bouton btn:[Arrêter] interrompt le versement en cours.
 
-NOTE: Arrêter le versement ne défait pas les opérations déjà réalisées. Un fichier transféré avec succès avant l'arrêt restera donc publié sur le wiki.
+NOTE: Arrêter le versement ne défait pas les opérations déjà réalisées. Un fichier transféré avec succès avant l’arrêt restera donc publié sur le wiki.
 
-Une fois le versement terminé, cliquez sur btn:[OK] pour fermer la fenêtre de suivi. L'écran principal affiche une bordure colorée autour des images transférées, dans le bandeau inférieur :
+Une fois le versement terminé, cliquez sur btn:[OK] pour fermer la fenêtre de suivi. l’écran principal affiche une bordure colorée autour des images transférées, dans le bandeau inférieur :
 
+.Codes couleurs.
 |===
 | Couleur | Signification
 
