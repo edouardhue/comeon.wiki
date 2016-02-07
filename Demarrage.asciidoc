@@ -221,7 +221,7 @@ TIP: Les encodage supportés sont ceux de l’API `java.io` la plateforme Java u
 
 Vous devez ensuite indiquer comment faire correspondre chaque ligne du fichier de métadonnées à une image, en utilisant les champs _Correspondance_. Pour chaque image, _ComeOn!_ extrait l’information de l’image, indiquée par l’expression saisie dans le champ de droite, et cherche une correspondance dans la colonne sélectionnée dans le champ de gauche.
 
-NOTE: L’expression pour sélectionner l’information de l’image peut porter sur n’importe quelle métadonnée extraite des métadonnées EXIF, ou bien être le mot réservé `fileName`. On indique une métadonnée en indiquant le nom du bloc EXIF suivi d'un point puis du nom du champ, en supprimant les éventuels espaces. Par exemple, pour le champ _ObjectName_ du bloc _Iptc_, on écrit `Iptc.ObjectName`.
+NOTE: L’expression pour sélectionner l’information de l’image peut porter sur n’importe quelle métadonnée extraite des métadonnées EXIF, ou bien être le mot réservé `file.name`. On indique une métadonnée en indiquant le nom du bloc EXIF suivi d'un point puis du nom du champ, en supprimant les éventuels espaces. Par exemple, pour le champ _ObjectName_ du bloc _Iptc_, on écrit `Iptc.ObjectName`.
 
 TIP: Il n’est pas simple de mémoriser les noms des champs et des blocs EXIF. Vous verrez un peu plus loin que _ComeOn!_ peut lister toutes les métadonnées d’une image, ce qui vous permettra de déduire le nom du champ et du bloc qui contient l’information qui vous intéresse.
 
